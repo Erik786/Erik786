@@ -29,3 +29,5 @@ jobs:
           "$RUNNER_TEMP/encoder/bin/pip" install --only-binary=:all: -r requirements-encoder.txt
       - name: Encode synthetic examples and print scoped similarities
         run: '"$RUNNER_TEMP/encoder/bin/python" encoder.py'
+      - name: Inspect decisions using the freshly encoded matrix
+        run: '"$RUNNER_TEMP/encoder/bin/python" benchmark.py --scores scores.json'

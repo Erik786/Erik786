@@ -4,6 +4,7 @@ Fetch a pinned MiniLM tokenizer and ONNX graph. All text encoding happens
 locally. Do not send customer records to the public benchmark or CI logs.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -56,6 +57,29 @@ def embed(texts, folder):
     return vectors
 
 
+def fingerprint(cases, docs):
+    """Invalidate the matrix when text, scope, validity or model version changes."""
+    inputs = {
+        "model": MODEL, "revision": REVISION,
+        "prompts": sorted((q["id"], q["tenant"], q["date"], q["question"]) for q in cases),
+        "passages": sorted((d["id"], d["tenant"], d["start"], d["end"], d["title"], d["text"])
+                           for d in docs),
+    }
+    encoded = json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def validate(cache, cases, docs):
+    if (cache["model"], cache["revision"]) != (MODEL, REVISION):
+        raise ValueError("Model revision mismatch")
+    if len(cases) != len({q["id"] for q in cases}) or len(docs) != len({d["id"] for d in docs}):
+        raise ValueError("Duplicate fixture ID")
+    if cache["inputs"] != fingerprint(cases, docs):
+        raise ValueError("Stale similarity matrix. Recompute with encoder.py")
+    if set(cache["scores"]) != {case["id"] for case in cases}:
+        raise ValueError("Incomplete similarity matrix")
+
+
 def encode(cases, docs):
     texts = [q["question"] for q in cases]
     passages = [d["title"] + ". " + d["text"] for d in docs]
@@ -70,7 +94,7 @@ def encode(cases, docs):
             if doc["tenant"] == q["tenant"] and doc["start"] <= q["date"]
             and (not doc["end"] or q["date"] < doc["end"])
         }
-    return {"model": MODEL, "revision": REVISION, "scores": result}
+    return {"model": MODEL, "revision": REVISION, "inputs": fingerprint(cases, docs), "scores": result}
 
 
 if __name__ == "__main__":

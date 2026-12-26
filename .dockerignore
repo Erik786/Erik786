@@ -10,3 +10,9 @@
 !retrieval/*.py
 !evals/*.json
 !retrieval/*.json
+
+!agent-lab
+!agent-lab/*.py
+!agent-lab/scores.json
+!agent-lab/data
+!agent-lab/data/*.json

@@ -11,6 +11,7 @@ on:
       - "evals/**"
       - "outbox/**"
       - "retrieval/**"
+      - "agent-lab/**"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,16 @@ jobs:
           persist-credentials: false
       - name: Run the Python suites and CLI examples
         run: python3 -B verify.py
+      - name: Verify retrieval, citations, policy and the human approval gate
+        working-directory: agent-lab
+        run: |
+          python3 -B -m unittest discover -v
+          python3 -B benchmark.py --scores scores.json
+          python3 -B demo.py --simulate-approval
+          python3 -B report.py --check
       - name: Build the example container
         run: docker build -t erik786-checks .
       - name: Verify the container without network access
         run: docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m erik786-checks
+      - name: Replay approval and retrieval tests inside the offline container
+        run: docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m -w /work/agent-lab erik786-checks python3 -B -m unittest discover
