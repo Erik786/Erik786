@@ -1,38 +1,40 @@
-<a href="https://klaam.ai/"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/eric-fr.svg" width="100%" alt="Eric G. — Ingénierie des systèmes IA et fondateur de Klaam Studio"></a>
+<a href="https://klaam.ai/"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/ai-fr.svg" width="100%" alt="Eric G. — Agents IA, RAG et évaluation, fondateur de Klaam Studio"></a>
 
-**[Parler de votre projet sur GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)** &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [Tests Python et Docker](https://github.com/Erik786/Erik786/actions/workflows/verify.yml) &nbsp; · &nbsp; [English version](https://github.com/Erik786/Erik786)
+**[Parler de votre projet IA ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)** &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [Tests Python et Docker](https://github.com/Erik786/Erik786/actions/workflows/verify.yml) &nbsp; · &nbsp; [English version](https://github.com/Erik786/Erik786)
 
-Je conçois des agents IA et je teste les conséquences de leurs erreurs. Chez **[Klaam Studio](https://klaam.ai/)**, nous utilisons [une trentaine d’agents spécialisés](https://klaam.ai/work/agent-fleet/). Ils partagent un graphe de connaissances et échangent des messages via NATS. Ils peuvent proposer du code, mais chaque modification doit être relue avant d’intégrer la branche `main`.
+Je développe des **agents IA qui s’appuient sur des documents privés et agissent via des API**. Je définis ce que chaque agent peut lire, les actions qui exigent une validation et les contrôles à effectuer sur ses appels d’outils.
 
-## Projets du studio
+## Systèmes multi-agents, RAG privé et évaluation
 
-**[Solventis](https://klaam.ai/work/solventis/) · Suisse** &nbsp; *Produit interne en développement*  
-Cinq agents interviennent dans le recouvrement de factures de santé. Une machine à états et un moteur de règles écrit en Rust déterminent quelle action est autorisée à chaque étape.
+**[Orchestration multi-agents](https://klaam.ai/work/agent-fleet/)**  
+Chez Klaam Studio, nous pilotons **une trentaine d’agents spécialisés**. Ils communiquent via NATS et partagent un graphe de connaissances dans Neo4j. Des superviseurs limitent les dépenses et chaque modification du code doit être relue avant sa fusion.
 
-**[LeFinancement.re](https://klaam.ai/work/lefinancement-re/) · France** &nbsp; *Mission client*  
-Pour ce réseau de courtiers réunionnais, le studio a intégré un [assistant IA](https://klaam.ai/work/ayo/) au parcours des emprunteurs, développé une application iOS pour les apporteurs d’affaires et connecté SharePoint et Outlook.
+**[RAG privé et graphes de connaissances](https://klaam.ai/work/private-knowledge/)**  
+Avec LangGraph, PostgreSQL et Neo4j, je relie les agents aux connaissances internes. Je sépare les documents par client et par métier. Pour la recherche bilingue, je filtre les textes par espace de travail et date d’application avant de les classer. Même un texte très pertinent peut être périmé.
 
-**[Frame](https://klaam.ai/work/frame/) · États-Unis** &nbsp; *Mission client*  
-Des démonstrations interactives permettent aux visiteurs de tester les fonctions IA d’un outil de productivité directement sur le site de la jeune entreprise.
+**[Évaluation des LLM et des appels d’outils](https://github.com/Erik786/Erik786/tree/main/evals)**  
+Je vérifie les paramètres, l’ordre des validations et le résultat de chaque action. Dans un test, l’agent corrige le montant d’un remboursement mais se trompe de facture. Le taux de réussite reste identique. L’évaluateur repère la nouvelle erreur.
 
-## Déploieriez-vous cette version ?
+## Quand un système RAG doit-il s’abstenir ?
 
-Dans cette simulation, le temps de réponse au 95ᵉ percentile reste à **400 ms** d’une version à l’autre. En répartissant les 2 000 requêtes par langue, on découvre un problème.
+Un salarié demande sous quel délai signaler du matériel endommagé. Les procédures française et anglaise sont toutes deux en vigueur, mais elles indiquent des délais différents.
 
-<a href="https://github.com/Erik786/Erik786/tree/main/canary"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/p95-fr.svg" width="100%" alt="La nouvelle version affiche une latence p95 de 400 ms au global, 400 ms en anglais et 1 200 ms en français. Le seuil est de 800 ms."></a>
+<a href="https://github.com/Erik786/Erik786/tree/main/retrieval"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/policy-fr.svg" width="100%" alt="IT-12, section 3, indique 24 heures. OPS-08, section 1.3, indique 48 heures. Le système cite les deux textes sans choisir de délai."></a>
 
-**Je reviendrais à la version précédente.** Les requêtes en français ne représentent que 10 % du trafic. Leur latence p95 a triplé et leur taux d’échec est passé de 1 % à 10 %. [Reproduire le diagnostic](https://github.com/Erik786/Erik786/tree/main/canary) ou [reproduire une erreur d’arrondi et vérifier le correctif](https://github.com/Erik786/Erik786/blob/main/canary/BOUNDARY.md).
+Mon [test de recherche documentaire](https://github.com/Erik786/Erik786/blob/main/retrieval/test_retrieve.py) vérifie que la décision reste identique lorsqu’on inverse l’ordre des textes. Le système cite les deux sources et laisse la question du délai ouverte.
 
-### Trois autres cas à reproduire
+### Comment je teste les agents avant le déploiement
 
-- **[Évaluation d’agents](https://github.com/Erik786/Erik786/tree/main/evals)** · Un agent annonce un remboursement réussi. Les traces simulées permettent de repérer une validation manquante, un doublon ou une erreur de devise.
-- **[Recherche documentaire bilingue](https://github.com/Erik786/Erik786/tree/main/retrieval)** · Un document indique 24 heures, l’autre 48. Le programme sélectionne les textes applicables à la date et à l’espace de travail, cite les deux sources et signale le désaccord.
-- **[Fiabilité des API](https://github.com/Erik786/Erik786/tree/main/outbox)** · Le CRM enregistre un ticket juste avant une panne. Après la relance de la requête, le test vérifie qu’il n’existe qu’un seul ticket.
+- **[Appels d’outils](https://github.com/Erik786/Erik786/tree/main/evals)** · Rejouer six scénarios de remboursement en français et en anglais pour repérer une action prématurée, un doublon et une erreur d’espace de travail et de devise.
+- **[Reprise après incident](https://github.com/Erik786/Erik786/tree/main/outbox)** · Simuler une panne après l’enregistrement d’un ticket dans le CRM. Relancer la requête avec le même identifiant et vérifier qu’un seul ticket existe.
+- **[Évaluation multilingue](https://github.com/Erik786/Erik786/tree/main/canary)** · Analyser 2 000 requêtes simulées par langue. La latence au 95ᵉ percentile triple en français alors qu’elle reste à 400 ms au global.
+
+Ces quatre exemples développés avec l’aide de l’IA utilisent des données fictives, des traces d’exécution et une recherche lexicale. Ils testent des décisions précises hors ligne, sans interroger de modèle.
 
 <details>
 <summary><strong>Lancer les quatre exemples et les 35 tests</strong> · Python 3.10+ · Bibliothèque standard</summary>
 
-Ces exemples développés avec l’aide de l’IA utilisent des données fictives. Après le clonage, les vérifications fonctionnent hors ligne, sans clé API ni modèle externe.
+Clonez le dépôt et lancez les vérifications sans clé API.
 
 ```sh
 git clone https://github.com/Erik786/Erik786.git
@@ -53,7 +55,7 @@ docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m
 
 ## Travailler avec moi
 
-J’interviens en français et en anglais sur **l’évaluation d’agents IA, la recherche dans vos documents internes et les intégrations AWS**. Décrivez ce que le système doit faire et l’erreur qu’il ne doit jamais commettre.
+J’accompagne les équipes qui souhaitent orchestrer plusieurs agents, construire un système RAG privé ou évaluer leurs LLM en français et en anglais. Décrivez une décision que votre agent doit prendre et ce qui pourrait la rendre risquée.
 
-**[Présenter votre projet sur GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)**  
+**[Présenter votre projet IA sur GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)**  
 Cet échange est public. Merci de garder confidentiels les noms, données clients, journaux et identifiants.

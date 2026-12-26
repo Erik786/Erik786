@@ -1,5 +1,5 @@
-name: "Engineering inquiry · Demande de mission"
-description: "Outline a public engineering problem in English or French."
+name: "AI engineering · Projet IA"
+description: "Discuss agents, private RAG or LLM evaluation in English or French."
 title: "[Project] "
 body:
   - type: markdown
@@ -13,7 +13,7 @@ body:
     attributes:
       label: "Project · Projet"
       description: "What would you like to build or fix? Que souhaitez-vous créer ou corriger ?"
-      placeholder: "A retried request sometimes creates two records."
+      placeholder: "Our assistant sometimes quotes an expired policy."
     validations:
       required: true
   - type: textarea
@@ -21,11 +21,11 @@ body:
     attributes:
       label: "Expected result · Résultat attendu"
       description: "What should happen, and what must never happen? Quel résultat attendez-vous et quelle erreur faut-il éviter ?"
-      placeholder: "A simulated timeout followed by a retry should create one record."
+      placeholder: "Cite the active policy and flag conflicting sources before taking action."
     validations:
       required: true
   - type: input
     id: constraints
     attributes:
       label: "Stack and constraints · Environnement et contraintes"
-      placeholder: "Python, AWS, PostgreSQL, FR / EN"
+      placeholder: "Python, LangGraph, PostgreSQL, FR / EN"
