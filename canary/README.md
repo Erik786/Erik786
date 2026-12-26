@@ -46,3 +46,7 @@ Failed requests count toward latency and must have `quality_pass=0`. A successfu
 - **PROMOTE (0)** only when every scope passes. The CLI writes JSON to stdout and never changes traffic or contacts a cloud service.
 
 These thresholds illustrate a release policy. Calibrate them against traffic and business risk. The gate assumes comparable cohorts, complete labels and a fixed window. It does not estimate statistical significance, detect missing individual events or correct sampling bias. Exact percentiles require holding the window in memory.
+
+## Debug a boundary case
+
+[Replay a false rollback at exactly 20%](BOUNDARY.md) against the original implementation, then run the same regression test against the fix.

@@ -1,0 +1,44 @@
+[
+  {
+    "workspace": "atlas", "document": "RET-01", "version": 1,
+    "from": "2025-01-01", "until": "2026-04-01", "section": "2.1",
+    "title": "Equipment return deadline",
+    "rule": "equipment-return", "duration": "14 calendar days",
+    "excerpt": "Return company equipment within 14 calendar days of the final working day."
+  },
+  {
+    "workspace": "atlas", "document": "RET-01", "version": 2,
+    "from": "2026-04-01", "until": null, "section": "2.2",
+    "title": "Délai de retour du matériel",
+    "rule": "equipment-return", "duration": "30 calendar days",
+    "excerpt": "Le matériel doit être restitué dans les 30 jours calendaires suivant le dernier jour travaillé."
+  },
+  {
+    "workspace": "boreal", "document": "RET-01", "version": 2,
+    "from": "2026-04-01", "until": null, "section": "5",
+    "title": "Equipment return deadline",
+    "rule": "equipment-return", "duration": "7 calendar days",
+    "excerpt": "Employees must return company equipment within 7 calendar days of their last working day."
+  },
+  {
+    "workspace": "atlas", "document": "EXP-04", "version": 3,
+    "from": "2026-01-01", "until": "2027-01-01", "section": "4",
+    "title": "Expense reimbursement deadline",
+    "rule": "expense-reimbursement", "duration": "5 business days",
+    "excerpt": "Approved employee expenses are reimbursed within 5 business days after approval."
+  },
+  {
+    "workspace": "atlas", "document": "IT-12", "version": 1,
+    "from": "2026-01-01", "until": null, "section": "3",
+    "title": "Equipment damage reporting deadline",
+    "rule": "equipment-damage", "duration": "24 hours",
+    "excerpt": "Report equipment damage within 24 hours of discovery."
+  },
+  {
+    "workspace": "atlas", "document": "OPS-08", "version": 4,
+    "from": "2026-02-01", "until": null, "section": "1.3",
+    "title": "Délai de signalement des dommages au matériel",
+    "rule": "equipment-damage", "duration": "48 hours",
+    "excerpt": "Les dommages au matériel doivent être signalés dans les 48 heures suivant leur découverte."
+  }
+]

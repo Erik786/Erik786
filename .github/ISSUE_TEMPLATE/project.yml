@@ -11,8 +11,8 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: "Problem · Problème"
-      description: "What fails today? Quel problème rencontrez-vous ?"
+      label: "Project · Projet"
+      description: "What would you like to build or fix? Que souhaitez-vous créer ou corriger ?"
       placeholder: "A retried request sometimes creates two records."
     validations:
       required: true
@@ -20,7 +20,7 @@ body:
     id: result
     attributes:
       label: "Expected result · Résultat attendu"
-      description: "How will you verify the fix? Comment validerez-vous le correctif ?"
+      description: "What should happen, and what must never happen? Quel résultat attendez-vous et quelle erreur faut-il éviter ?"
       placeholder: "A simulated timeout followed by a retry should create one record."
     validations:
       required: true

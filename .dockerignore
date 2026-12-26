@@ -1,0 +1,12 @@
+**
+!verify.py
+!canary
+!evals
+!outbox
+!retrieval
+!canary/*.py
+!evals/*.py
+!outbox/*.py
+!retrieval/*.py
+!evals/*.json
+!retrieval/*.json
