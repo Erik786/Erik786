@@ -1,0 +1,31 @@
+name: Recompute multilingual embeddings
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/encode.yml"
+      - "agent-lab/encoder.py"
+      - "agent-lab/requirements-encoder.txt"
+      - "agent-lab/data/*.json"
+
+permissions:
+  contents: read
+
+jobs:
+  encode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: agent-lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up a CPU-only environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/encoder"
+          "$RUNNER_TEMP/encoder/bin/pip" install --only-binary=:all: -r requirements-encoder.txt
+      - name: Encode synthetic examples and print scoped similarities
+        run: '"$RUNNER_TEMP/encoder/bin/python" encoder.py'
