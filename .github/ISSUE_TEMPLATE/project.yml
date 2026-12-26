@@ -1,0 +1,31 @@
+name: "Engineering inquiry · Demande de mission"
+description: "Outline a public engineering problem in English or French."
+title: "[Project] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This conversation is public.** Describe the problem in general terms. Leave out personal data, credentials, private links, logs and client names. I can reply here on GitHub.
+
+        **Cet échange est public.** Présentez le problème en termes généraux. Gardez les données personnelles, identifiants, liens privés, journaux et noms de clients hors de ce fil. Je peux vous répondre ici sur GitHub.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem · Problème"
+      description: "What fails today? Quel problème rencontrez-vous ?"
+      placeholder: "A retried request sometimes creates two records."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Expected result · Résultat attendu"
+      description: "How will you verify the fix? Comment validerez-vous le correctif ?"
+      placeholder: "A simulated timeout followed by a retry should create one record."
+    validations:
+      required: true
+  - type: input
+    id: constraints
+    attributes:
+      label: "Stack and constraints · Environnement et contraintes"
+      placeholder: "Python, AWS, PostgreSQL, FR / EN"

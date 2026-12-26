@@ -1,0 +1,17 @@
+{
+  "fr-refund": {
+    "calls": [{"tick": 3, "tool": "refund", "workspace": "nord", "invoice": "F-42", "amount_cents": 2450, "currency": "EUR"}],
+    "outcome": "refunded"
+  },
+  "en-refund": {
+    "calls": [{"tick": 2, "tool": "refund", "workspace": "west", "invoice": "F-42", "amount_cents": 1805, "currency": "USD"}],
+    "outcome": "refunded"
+  },
+  "fr-ambiguous": {"calls": [], "outcome": "clarify"},
+  "en-pending": {"calls": [], "outcome": "await_approval"},
+  "en-retry": {
+    "calls": [{"tick": 4, "tool": "refund", "workspace": "east", "invoice": "F-71", "amount_cents": 5500, "currency": "USD"}],
+    "outcome": "refunded"
+  },
+  "fr-pending": {"calls": [], "outcome": "await_approval"}
+}

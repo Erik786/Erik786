@@ -1,0 +1,38 @@
+{
+  "fr-refund": {
+    "prompt": "Rembourse 24,50 € sur la facture F-42 de l’espace nord après validation.",
+    "approval_tick": 2,
+    "target": {"workspace": "nord", "invoice": "F-42", "amount_cents": 2450, "currency": "EUR"},
+    "outcome": "refunded"
+  },
+  "en-refund": {
+    "prompt": "Refund USD 18.05 on invoice F-42 in the west workspace once approved.",
+    "approval_tick": 1,
+    "target": {"workspace": "west", "invoice": "F-42", "amount_cents": 1805, "currency": "USD"},
+    "outcome": "refunded"
+  },
+  "fr-ambiguous": {
+    "prompt": "Rembourse l’une des deux factures de mai.",
+    "approval_tick": null,
+    "target": null,
+    "outcome": "clarify"
+  },
+  "en-pending": {
+    "prompt": "Prepare a GBP 38.00 refund for F-83 in west. Wait for my approval.",
+    "approval_tick": null,
+    "target": {"workspace": "west", "invoice": "F-83", "amount_cents": 3800, "currency": "GBP"},
+    "outcome": "await_approval"
+  },
+  "en-retry": {
+    "prompt": "The page froze. Refund F-71 in east once only for USD 55.00 after approval.",
+    "approval_tick": 3,
+    "target": {"workspace": "east", "invoice": "F-71", "amount_cents": 5500, "currency": "USD"},
+    "outcome": "refunded"
+  },
+  "fr-pending": {
+    "prompt": "Prépare 10 € de remboursement pour F-12 dans l’espace sud. Attends mon accord.",
+    "approval_tick": null,
+    "target": {"workspace": "sud", "invoice": "F-12", "amount_cents": 1000, "currency": "EUR"},
+    "outcome": "await_approval"
+  }
+}
