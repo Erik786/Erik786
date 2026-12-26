@@ -1,61 +1,64 @@
-<a href="https://klaam.ai/"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/ai-en.svg" width="100%" alt="Eric G. — Agentic AI and private RAG, founder of Klaam Studio"></a>
+<a href="https://klaam.ai/"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/ai-en.svg" width="100%" alt="Eric G. — Agentic AI and private RAG. Founder of Klaam Studio."></a>
 
-**[Discuss an AI project ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)** &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [Python & Docker CI](https://github.com/Erik786/Erik786/actions/workflows/verify.yml) &nbsp; · &nbsp; [Version française](https://github.com/Erik786/Erik786/blob/main/FR.md)
+**[Explore the RAG lab ↗](https://github.com/Erik786/Erik786/tree/main/agent-lab)** &nbsp; · &nbsp; [Contact on GitHub](https://github.com/Erik786/Erik786/issues/new?template=project.yml) &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [Français](https://github.com/Erik786/Erik786/blob/main/FR.md)
 
-I build **AI agents that reason over private documents and act through APIs**. I define what each agent can read, which actions require approval and how to verify the result from its tool calls.
+I build **multi-agent systems, private RAG pipelines and LLM evaluations**. At Klaam Studio, we run [around 30 specialized agents](https://klaam.ai/work/agent-fleet/). I design how they share knowledge, when they can call a tool and which decisions require human approval.
 
-## Agentic AI, private RAG and evaluation
+## What does a score of 24/30 hide?
 
-**[Multi-agent orchestration](https://klaam.ai/work/agent-fleet/)**  
-At Klaam Studio, we run around **30 specialized agents**. I use NATS for messaging and Neo4j for shared knowledge. Supervisors enforce spending limits, and code changes require review before merge.
+I compared five retrieval strategies on 30 synthetic English and French expense claims. A pass requires the correct decision **and** the exact set of applicable sources. BM25 with a bilingual glossary and multilingual MiniLM each passed 24 cases. Only 22 passes overlapped.
 
-**[Private RAG and knowledge graphs](https://klaam.ai/work/private-knowledge/)**  
-I use LangGraph, PostgreSQL and Neo4j to connect agents to private knowledge. I separate documents by client and business area. In bilingual retrieval, I filter by workspace and effective date before ranking. A perfect text match can still be the wrong policy.
+<a href="https://github.com/Erik786/Erik786/blob/main/agent-lab/REPORT.md"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/score-en.svg" width="100%" alt="BM25 with a glossary and MiniLM both passed 24 of 30 cases. Their pass and fail results differ on cases 6, 18, 22 and 26."></a>
 
-**[LLM evaluation and tool calling](https://github.com/Erik786/Erik786/tree/main/evals)**  
-I compare tool calls with the expected arguments, approval sequence and final outcome. In one test, the agent gets the refund amount right but switches to the wrong invoice. The pass rate stays flat. The evaluator flags the new error.
-
-## When should a RAG system abstain?
-
-An employee asks how quickly they must report damaged equipment. The English and French policies are both in force, but they give different deadlines.
-
-<a href="https://github.com/Erik786/Erik786/tree/main/retrieval"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/policy-en.svg" width="100%" alt="IT-12 section 3 gives 24 hours. OPS-08 section 1.3 gives 48 hours. The retriever cites both policies and declines to choose."></a>
-
-My [retrieval test](https://github.com/Erik786/Erik786/blob/main/retrieval/test_retrieve.py) checks that reversing the order of the documents leaves the decision unchanged. The system cites both sources and leaves the deadline unresolved.
-
-### How I test agents before release
-
-- **[Tool use](https://github.com/Erik786/Erik786/tree/main/evals)** · Replay six English and French refund traces. Catch a premature write, a duplicate attempt and a refund in the wrong workspace and currency.
-- **[Recovery after a worker crash](https://github.com/Erik786/Erik786/tree/main/outbox)** · Simulate a crash after a CRM accepts a ticket. Retry with the same event ID and verify that only one ticket exists.
-- **[Multilingual evaluation](https://github.com/Erik786/Erik786/tree/main/canary)** · Check 2,000 simulated requests by language. French p95 latency triples while global p95 stays at 400 ms.
-
-The four AI-assisted examples use synthetic data, recorded traces and lexical retrieval. They test specific decisions offline without running a live model.
+MiniLM missed **one conflict** between policies and sent **four claims** to review incorrectly. The glossary missed **two conflicts** and sent **two claims** to review incorrectly. I’d investigate the cost of each error before choosing a retriever.
 
 <details>
-<summary><strong>Run all four examples and 35 tests</strong> · Python 3.10+ · Standard library</summary>
+<summary><strong>Try case 21</strong> · A driver pays €18 to park at a train station. All five methods send the claim to review. Did they pass?</summary>
 
-Clone the repository and run the checks without API keys.
+**All five failed.** They cited the €85 rail allowance. The parking limit is €18. Both rules happen to produce the same decision for this receipt. At €18.01 the distinction changes the outcome.
+
+[Inspect all five traces](https://github.com/Erik786/Erik786/blob/main/agent-lab/REPORT.md#q21) · [See the hotel parking case at €18.01](https://github.com/Erik786/Erik786/blob/main/agent-lab/REPORT.md#q22)
+
+</details>
+
+**[Inspect 150 predictions](https://github.com/Erik786/Erik786/blob/main/agent-lab/REPORT.md)** · [Ranking code](https://github.com/Erik786/Erik786/blob/main/agent-lab/benchmark.py) · [MiniLM inference run](https://github.com/Erik786/Erik786/actions/runs/51939134059) · [56 tests in CI](https://github.com/Erik786/Erik786/actions/runs/51939346482)
+
+## How I design agents
+
+**[Orchestration and shared memory](https://klaam.ai/work/agent-fleet/)**  
+I use NATS for inter-agent messages and Neo4j for shared knowledge. Each agent has a defined role. Supervisors limit spending, and code changes require review before merge.
+
+**[Private retrieval and knowledge graphs](https://klaam.ai/work/private-knowledge/)**  
+I connect LangGraph workflows to PostgreSQL and Neo4j. I scope retrieval by client and effective date before ranking, then look for conflicting sources before the agent acts. [Inspect a bilingual abstention test](https://github.com/Erik786/Erik786/tree/main/retrieval).
+
+**[Human approval and tool execution](https://github.com/Erik786/Erik786/blob/main/agent-lab/gate.py)**  
+An approval binds the amount, evidence and request revision. A one-cent change invalidates the approval. A retry of the same approved event produces no duplicate in the SQLite simulation.
+
+**[LLM evaluation and release decisions](https://github.com/Erik786/Erik786/tree/main/evals)**  
+I score the order and arguments of tool calls, then check results by language. In a [2,000-request simulation](https://github.com/Erik786/Erik786/tree/main/canary), French p95 latency tripled while global p95 stayed at 400 ms.
+
+<details>
+<summary><strong>Reproduce the benchmark and approval checks</strong> · Python 3.11+ · Offline replay</summary>
 
 ```sh
 git clone https://github.com/Erik786/Erik786.git
 cd Erik786
-python3 verify.py
+python3 -B verify.py
+cd agent-lab
+python3 -B -m unittest discover
+python3 -B benchmark.py --scores scores.json
+python3 -B demo.py --simulate-approval
 ```
 
-To run the checks in a container after cloning, build the image from the repository root. The test process uses an unprivileged user and writes temporary SQLite files under `/tmp`.
+[Recompute embeddings on CPU](https://github.com/Erik786/Erik786/tree/main/agent-lab#recompute-embeddings-on-cpu) · [Test idempotent API delivery](https://github.com/Erik786/Erik786/tree/main/outbox)
 
-```sh
-docker build -t erik786-checks .
-docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m erik786-checks
-```
-
-[Read the verification script](https://github.com/Erik786/Erik786/blob/main/verify.py) · [Inspect the Python and Docker test run](https://github.com/Erik786/Erik786/actions/runs/51936275493)
+These AI-assisted examples use synthetic data. The retrieval lab uses a real embedding model and deterministic policy rules. It does not evaluate generated answers or execute payments.
 
 </details>
 
 ## Work with me
 
-I help teams design multi-agent workflows, build private RAG systems and evaluate LLMs in English and French. Tell me one decision your agent needs to make and what would make that decision unsafe.
+I work in English and French on agent architecture, private RAG and evaluation. Bring one decision your agent needs to make and one mistake it cannot afford.
 
 **[Discuss an AI project on GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)**  
 Issues are public. Please leave out names, customer data, logs and credentials.
