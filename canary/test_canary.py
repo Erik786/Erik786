@@ -60,6 +60,13 @@ class CanaryTests(unittest.TestCase):
         events = [canary.Event(i, False, True) for i in range(101, 0, -1)]
         self.assertEqual(canary.metrics(events)["p95_ms"], 96)
 
+    def test_fractional_milliseconds_at_the_twenty_percent_boundary(self):
+        baseline = dict(p95_ms=100.1, failure_pct=0, quality_pct=100)
+        for ms, decision in [(120.11, "PROMOTE"), (120.12, "PROMOTE"), (120.13, "ROLLBACK")]:
+            with self.subTest(latency=ms):
+                result, _ = canary.judge(baseline, dict(baseline, p95_ms=ms))
+                self.assertEqual(result, decision)
+
     def test_thresholds_and_unhealthy_baseline(self):
         ref = dict(p95_ms=500, failure_pct=1, quality_pct=98)
         edge = dict(p95_ms=600, failure_pct=2, quality_pct=95)

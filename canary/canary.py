@@ -6,6 +6,7 @@ import math
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
 
 FIELDS = ("request_id", "variant", "cohort", "latency_ms", "failed", "quality_pass")
 VARIANTS = ("baseline", "canary")
@@ -76,8 +77,12 @@ def judge(baseline, canary):
         if (lower and cur < limit) or (not lower and cur > limit):
             reasons.append(f"canary {metric} outside SLO")
         adverse = ref - cur if lower else cur - ref
-        regression = (cur > ref * tolerance if direction == "max_ratio"
-                      else adverse > tolerance + 1e-9)
+        if direction == "max_ratio":
+            # Compare decimal milliseconds at the inclusive boundary. A binary
+            # float product can put 100.1 * 1.2 just below the permitted 120.12.
+            regression = Decimal(str(cur)) > Decimal(str(ref)) * Decimal(str(tolerance))
+        else:
+            regression = adverse > tolerance + 1e-9
         if regression:
             reasons.append(f"canary {metric} regressed")
     # If production itself is unhealthy, the rollback target needs human review.
