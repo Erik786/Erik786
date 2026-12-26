@@ -1,6 +1,6 @@
 <a href="https://klaam.ai/"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/eric-en.svg" width="100%" alt="Eric G. — AI systems engineer and founder of Klaam Studio"></a>
 
-**[Discuss a project on GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)** &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [Version française](https://github.com/Erik786/Erik786/blob/main/FR.md)
+**[Discuss a project on GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)** &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [Python & Docker CI](https://github.com/Erik786/Erik786/actions/workflows/verify.yml) &nbsp; · &nbsp; [Version française](https://github.com/Erik786/Erik786/blob/main/FR.md)
 
 I build AI agents and test what happens when they get things wrong. At **[Klaam Studio](https://klaam.ai/)**, we run [around 30 specialized agents](https://klaam.ai/work/agent-fleet/). They share a knowledge graph and exchange messages over NATS. They can propose code changes, but every merge into `main` needs review.
 
@@ -47,7 +47,7 @@ docker build -t erik786-checks .
 docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m erik786-checks
 ```
 
-[Read the verification script](https://github.com/Erik786/Erik786/blob/main/verify.py)
+[Read the verification script](https://github.com/Erik786/Erik786/blob/main/verify.py) · [Inspect the Python and Docker test run](https://github.com/Erik786/Erik786/actions/runs/51936275493)
 
 </details>
 

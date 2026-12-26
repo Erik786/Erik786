@@ -1,6 +1,6 @@
 <a href="https://klaam.ai/"><img src="https://raw.githubusercontent.com/Erik786/Erik786/main/media/eric-fr.svg" width="100%" alt="Eric G. — Ingénierie des systèmes IA et fondateur de Klaam Studio"></a>
 
-**[Parler de votre projet sur GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)** &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [English version](https://github.com/Erik786/Erik786)
+**[Parler de votre projet sur GitHub ↗](https://github.com/Erik786/Erik786/issues/new?template=project.yml)** &nbsp; · &nbsp; [Klaam Studio](https://klaam.ai/) &nbsp; · &nbsp; [Tests Python et Docker](https://github.com/Erik786/Erik786/actions/workflows/verify.yml) &nbsp; · &nbsp; [English version](https://github.com/Erik786/Erik786)
 
 Je conçois des agents IA et je teste les conséquences de leurs erreurs. Chez **[Klaam Studio](https://klaam.ai/)**, nous utilisons [une trentaine d’agents spécialisés](https://klaam.ai/work/agent-fleet/). Ils partagent un graphe de connaissances et échangent des messages via NATS. Ils peuvent proposer du code, mais chaque modification doit être relue avant d’intégrer la branche `main`.
 
@@ -47,7 +47,7 @@ docker build -t erik786-checks .
 docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m erik786-checks
 ```
 
-[Lire le script de vérification](https://github.com/Erik786/Erik786/blob/main/verify.py)
+[Lire le script de vérification](https://github.com/Erik786/Erik786/blob/main/verify.py) · [Consulter les résultats Python et Docker](https://github.com/Erik786/Erik786/actions/runs/51936275493)
 
 </details>
 
