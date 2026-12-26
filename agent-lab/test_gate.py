@@ -113,7 +113,7 @@ class ApprovalTests(unittest.TestCase):
         self.assertTrue(self.send(self.ticket))
 
     def test_restart_role_revocation_and_idempotent_delivery(self):
-        folder = self.enterContext(tempfile.TemporaryDirectory(dir=Path(__file__).parent))
+        folder = self.enterContext(tempfile.TemporaryDirectory())
         path = Path(folder) / "mock.db"
         with Gate(path, reviewers=ROLES, clock=lambda: 0) as first:
             t = first.submit("acme", "evt-7", "alex", RULES, 4200)
